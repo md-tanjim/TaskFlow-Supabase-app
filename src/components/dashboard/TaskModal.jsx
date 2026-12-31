@@ -38,7 +38,6 @@ function TaskModal({ task, onClose, onSave, saving, saveError }) {
       <section className="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
         <div className="modal-heading">
           <div>
-            <span className="eyebrow">SUPABASE TASK RECORD</span>
             <h2 id="task-modal-title">{task ? 'Edit task' : 'Create a task'}</h2>
             <p>{task ? 'Update the title or description and save your changes.' : 'Add a title and description for your new task.'}</p>
           </div>
@@ -53,7 +52,7 @@ function TaskModal({ task, onClose, onSave, saving, saveError }) {
             id="task-title"
             autoFocus
             maxLength={100}
-            placeholder="e.g. Review Supabase documentation"
+            placeholder="e.g. Review project requirements"
             value={title}
             onChange={(event) => {
               setTitle(event.target.value)

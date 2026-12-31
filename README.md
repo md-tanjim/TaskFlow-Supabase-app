@@ -7,7 +7,8 @@ React + Vite frontend for following the Supabase crash course.
 - React 19
 - Vite 8
 - React Router
-- Supabase JavaScript client
+- Supabase Auth (`@supabase/ssr`) + `@supabase/supabase-js`
+- React Toastify
 - Lucide React
 - Node.js / npm
 
@@ -47,15 +48,21 @@ Insert sends only title and description, so the database must generate id and cr
 
 ## Row Level Security
 
-Supabase must allow the current client role to perform SELECT, INSERT, UPDATE and DELETE. If RLS is enabled, create policies appropriate for the app access model. Login and signup are not connected yet, so avoid unrestricted public policies for private data. For production, connect authentication and restrict task access to the authenticated owner.
+Supabase must allow the current client role to perform SELECT, INSERT, UPDATE and DELETE on `public.tasks`. With authentication now connected, update the RLS policies to allow authenticated users only (ideally restricting access to their own tasks). Do not leave unrestricted public policies for private data.
 
 ## Authentication
 
-Login and signup currently perform browser-side form validation only. Supabase authentication is not connected yet.
+Authentication uses Supabase Auth through a cookie-based browser client (`@supabase/ssr`):
+
+- `/login` signs in with email and password. Protected routes redirect unauthenticated users to `/login` and return them to the requested page after signing in.
+- `/signup` creates a Supabase account with a client-validated name, email, password (minimum 8 characters) and terms confirmation. If email confirmation is disabled, the user is signed in and redirected to `/dashboard`. If email confirmation is enabled, a success toast asks the user to check their inbox and the app redirects to `/login` with the email prefilled. The confirmation link redirects to `/dashboard`.
+- The dashboard navbar (`src/components/Navbar.jsx`) shows the brand, signed-in user details and a Sign out button. Signing out clears the Supabase session and redirects to `/login`.
+- Auth errors are mapped to friendly toast messages via `src/utils/authErrors.js`; auth state and actions live in `src/context/AuthProvider.jsx` and are accessed with `src/hooks/useAuth.js`.
+- Add `http://localhost:5173/dashboard` (and your production dashboard URL) to the Supabase Auth redirect URLs when email confirmation is enabled.
 
 ## Routes
 
-- / redirects to dashboard
-- /dashboard task dashboard
-- /login login page
-- /signup signup page
+- / and unknown routes redirect to /dashboard (which redirects to /login when signed out)
+- /dashboard protected task dashboard
+- /login login page (redirects to /dashboard when already signed in)
+- /signup signup page (redirects to /dashboard when already signed in)

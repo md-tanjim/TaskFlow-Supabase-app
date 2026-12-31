@@ -1,12 +1,10 @@
-﻿const TASK_COLUMNS = 'id, title, description, created_at'
+﻿import { supabase } from '../utils/supabase'
 
-async function getSupabaseClient() {
-  const { supabase } = await import('../utils/supabase.js')
-  return supabase
-}
+const TASK_COLUMNS = 'id, title, description, created_at'
+
+const {data: sessionData} = await supabase.auth.getSession();
 
 export async function listTasks() {
-  const supabase = await getSupabaseClient()
   const { data, error } = await supabase
     .from('tasks')
     .select(TASK_COLUMNS)
@@ -17,10 +15,10 @@ export async function listTasks() {
 }
 
 export async function createTask({ title, description }) {
-  const supabase = await getSupabaseClient()
+  
   const { data, error } = await supabase
     .from('tasks')
-    .insert({ title, description })
+    .insert({user_id: sessionData.session.user.id, title, description })
     .select(TASK_COLUMNS)
     .single()
 
@@ -29,7 +27,6 @@ export async function createTask({ title, description }) {
 }
 
 export async function updateTask(id, { title, description }) {
-  const supabase = await getSupabaseClient()
   const { data, error } = await supabase
     .from('tasks')
     .update({ title, description })
@@ -42,7 +39,6 @@ export async function updateTask(id, { title, description }) {
 }
 
 export async function deleteTask(id) {
-  const supabase = await getSupabaseClient()
   const { data, error } = await supabase
     .from('tasks')
     .delete()

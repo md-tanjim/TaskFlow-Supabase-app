@@ -32,6 +32,35 @@ button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
 
+.spin-icon { animation: spin-icon 0.9s linear infinite; }
+
+@keyframes spin-icon {
+  to { transform: rotate(360deg); }
+}
+
+.auth-loading {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #9aa9bd;
+  background: #0b1220;
+  font-size: 0.85rem;
+}
+
+.auth-loading svg { color: #38bdf8; }
+
+.Toastify__toast {
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+.Toastify__toast-theme--dark {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: #111c2d;
+}
+
 .setup-shell {
   display: grid;
   min-height: 100vh;

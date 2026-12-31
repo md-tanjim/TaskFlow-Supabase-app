@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import {
-  ArrowLeft, ArrowRight, CheckCheck, Eye, EyeOff,
+  ArrowLeft, ArrowRight, Check, CheckCheck, Eye, EyeOff,
   LoaderCircle, LockKeyhole, Mail, ShieldCheck, Sparkles,
 } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
@@ -88,12 +88,12 @@ function Login() {
               <div className="preview-progress-track"><span /></div>
             </div>
             <div className="preview-task preview-task-done">
-              <span className="preview-task-check"><CheckCheck size={12} /></span>
+              <span className="preview-task-check"><Check size={12} /></span>
               <span>Review project requirements</span>
               <small>DONE</small>
             </div>
             <div className="preview-task preview-task-done">
-              <span className="preview-task-check"><CheckCheck size={12} /></span>
+              <span className="preview-task-check"><Check size={12} /></span>
               <span>Organize your workspace</span>
               <small>DONE</small>
             </div>
